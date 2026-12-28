@@ -93,6 +93,13 @@ def interpret(text, step):
             "yes",
             "no",
             "yeah",
+            "yes please",
+            "y",
+            "n",
+            "no thank you",
+            "yep",
+            "none",
+            "not really",
             "nope",
             "hi",
             "hello",
@@ -136,6 +143,11 @@ def interpret(text, step):
         step != "name" and not re.search(r"\b(i am|i'm|i’m|my name is|call me)\s+", t)
     ):
         result.name = ""
+    if result.intent == "faq" and (
+        t.endswith("?")
+        or t.startswith(("how ", "what ", "when ", "where ", "why ", "can i "))
+    ):
+        return result
     if re.search(r"\bsell(ing)?\b|put .* on the market", t):
         result.intent = "sell"
     elif re.search(r"\bresale\b|existing home", t):

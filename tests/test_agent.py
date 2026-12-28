@@ -142,3 +142,25 @@ def test_faq():
     assert faq.invoke("What are your head office opening hours?") in {
         r["answer"] for r in FAQ
     }
+
+
+def test_all_faq_rows_resume():
+    for row in FAQ:
+        s, reply = run("Buy", "Jen", "No", "Resale", row["question"])
+        assert s.step == "budget" and row["answer"] in reply
+
+
+def test_under_offer():
+    unavailable = next(r for r in HOMES if r["status"] == "under_offer")
+    s, reply = run(unavailable["property_id"], "Ava")
+    assert s.step == "budget" and "under offer" in reply
+
+
+def test_ambiguous():
+    query = (
+        "Willow Court"
+        if HOMES[0]["property_id"].startswith("DM")
+        else "Aldermoor Place"
+    )
+    assert run("Buy", "Ava", "Yes", query)[0].step == "choose"
+    assert run("Buy", "Ava", "Yes", query, HOMES[0]["property_id"])[0].step == "phone"

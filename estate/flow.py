@@ -9,7 +9,7 @@ import phonenumbers
 from email_validator import EmailNotValidError, validate_email
 from langgraph.graph import END, START, StateGraph
 
-from .catalog import UNKNOWN, describe, faq, lookup, search, seller
+from .catalog import FAQ, normal, UNKNOWN, describe, faq, lookup, search, seller
 from .language import Meaning, amount, interpret, postcode
 
 
@@ -99,8 +99,10 @@ def parse(turn):
     t = turn["text"]
     if s.step == "end":
         return {"meaning": Meaning(intent="answer")}
+    if any(normal(t) == normal(r["question"]) for r in FAQ):
+        return {"meaning": Meaning(intent="faq")}
     found = lookup.invoke(t) if len(t) > 5 else []
-    if found and s.step not in ("property", "choose"):
+    if found:
         return {"meaning": Meaning(intent="property", reference=t)}
     return {"meaning": interpret(t, s.step)}
 
