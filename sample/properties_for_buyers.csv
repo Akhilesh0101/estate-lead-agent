@@ -1,0 +1,6 @@
+property_id,property_name,address,town,postcode,listing_category,property_type,bedrooms,bathrooms,price_gbp,status,description,branch,listed_date
+DM-0001,Willow Court Flat 1,"Willow Court Flat 1, 11 Demo Lane",London,SW3 3RB,new_build,Flat,2,2,1250000,available,A fictional home with a south-facing courtyard.,Chelsea,2026-01-01
+DM-0002,Willow Court Flat 2,"Willow Court Flat 2, 12 Demo Lane",London,SW3 3RB,new_build,Flat,3,2,1650000,under_offer,A fictional home with a south-facing courtyard.,Chelsea,2026-01-01
+DM-0003,Laurel Cottage,"Laurel Cottage, 13 Demo Lane",London,SW3 5WU,resale,House,4,2,1800000,available,A fictional home with a south-facing courtyard.,Chelsea,2026-01-01
+DM-0004,Fern Lodge,"Fern Lodge, 14 Demo Lane",London,SW3 4RR,new_build,House,5,2,2000000,sold,A fictional home with a south-facing courtyard.,Chelsea,2026-01-01
+DM-0005,Amber Mews,"Amber Mews, 15 Demo Lane",London,SW3 5WU,resale,House,6,2,1250000,under_offer,A fictional home with a south-facing courtyard.,Chelsea,2026-01-01
