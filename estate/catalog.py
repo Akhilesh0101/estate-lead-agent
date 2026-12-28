@@ -72,6 +72,8 @@ def lookup(query: str) -> list:
     def contains(a, b):
         return f" {b} " in f" {a} "
 
+    direct=[r for r in HOMES if q in [normal(r[k]) for k in ("property_name","address","property_id")]]
+    if direct:return direct
     exact = [
         r
         for r in HOMES

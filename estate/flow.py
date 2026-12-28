@@ -108,6 +108,15 @@ def parse(turn):
 def route(turn):
     s = turn["state"]
     m = turn["meaning"]
+    if (
+        s.focus
+        and re.search(
+            r"\b(bedrooms?|bathrooms?|parking|garden|price)\b", turn["text"], re.I
+        )
+        and m.intent not in ("buy", "sell", "unrelated")
+    ):
+        m.intent = "property"
+        return "side"
     if m.intent in ("faq", "unrelated"):
         return "side"
     if s.step not in (
